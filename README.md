@@ -1,7 +1,7 @@
-# Olist E-commerce Analytics — Medallion Lakehouse on Databricks
+# Retail E-commerce Analytics — Medallion Lakehouse on Databricks
 
-End-to-end data engineering platform built on the **Olist Brazilian
-E-commerce public dataset** (~100k orders, 2016–2018). The project implements
+End-to-end data engineering platform built on a public **Brazilian
+E-commerce retail dataset** (~100k orders, 2016–2018). The project implements
 the complete Medallion Architecture (**Landing → Bronze → Silver → Gold**) on
 Databricks using Unity Catalog, Volumes, Auto Loader, Lakeflow Spark
 Declarative Pipelines (SDP), Delta Lake, Databricks Metric Views, and AI/BI
@@ -52,7 +52,7 @@ flowchart LR
 | Gold | 9 dimensions + 4 facts (galaxy schema) + KPI results table | Materialized & validated |
 | KPI Layer | 33 KPIs across 6 business domains, benchmark-validated | Validated (9/9 PASS) |
 | Semantic Layer | 4 Metric Views + column comments on gold facts | Deployed & reconciled |
-| Dashboard | "Olist Analytics" — 6 pages, 14 datasets, global filter framework | Built |
+| Dashboard | "Retail Analytics" — 6 pages, 14 datasets, global filter framework | Built |
 | Documentation | 17-chapter technical documentation + 3 documentation notebooks | Complete |
 
 ## Repository Structure
@@ -61,7 +61,7 @@ flowchart LR
 databricks-retail-lakehouse/
 │
 ├── README.md                          # This file
-├── OLIST_PROJECT_COMPLETE_DOCUMENTATION.md  # 17-chapter technical documentation
+├── Complete technical documentation  # 17-chapter project documentation (repo root)
 │
 ├── 00_setup/                          # Idempotent UC + volume + folder setup
 │
@@ -99,7 +99,7 @@ databricks-retail-lakehouse/
 ├── 06_documentation/                 # Architecture, data dictionary, pipeline docs
 ├── 07_kpi_layer/                     # 33-KPI catalog computation & validation
 ├── 08_semantic_layer/                # Column comments + 4 Metric View DDLs
-└── 09_dashboards/dashboard.lvdash.json  # "Olist Analytics" AI/BI dashboard
+└── 09_dashboards/dashboard.lvdash.json  # "Retail Analytics" AI/BI dashboard
 ```
 
 **File-format strategy:** everything executed by the SDP pipeline stays in
@@ -111,8 +111,8 @@ pipeline sources — all configuration flows from `project_config.py`.
 
 ### Landing — Raw Files Volume
 
-Each of the nine source files lives in its own folder under
-`/Volumes/olist_ecommerce_catalog/landing/raw_files/`, isolating file formats
+Each of the nine source files lives in its own folder inside the
+`raw_files` landing volume, isolating file formats
 and preventing cross-file interference. Parquet sources keep their native
 schema; **CSV and JSON are ingested as all-string** ("raw truth") so no type is
 guessed at ingestion — zip-code leading zeros survive intact and Silver owns
@@ -197,7 +197,7 @@ the gold fact tables complete the semantic metadata.
 
 ## Dashboard
 
-The **"Olist Analytics"** AI/BI dashboard (`09_dashboards/dashboard.lvdash.json`)
+The **"Retail Analytics"** AI/BI dashboard (`09_dashboards/dashboard.lvdash.json`)
 spans six pages — Executive Overview, Sales & Revenue, Customer Analytics,
 Product & Seller, Delivery & Logistics, Customer Experience — with 14 datasets
 and a consistent header + global-filter + KPI-card layout. Dashboard figures
@@ -221,10 +221,10 @@ underlying tables.
 1. Run `00_setup/00_project_setup.ipynb` (idempotent) to create the catalog,
    schemas, and volumes.
 2. Upload the nine raw files — each into its own folder under
-   `/Volumes/olist_ecommerce_catalog/landing/raw_files/<source_name>/`
-   (exact names in `03_configuration/project_config.py`).
+   `/Volumes/<catalog>/landing/raw_files/<source_name>/`
+   (catalog and folder names in `03_configuration/project_config.py`).
 3. Run the `05_data_quality` notebooks in order to profile the data.
-4. Start the **Olist Medallion Pipeline** (SDP, serverless) — the update
+4. Start the **Retail Medallion Pipeline** (SDP, serverless) — the update
    builds bronze streaming tables, then silver tables with quarantines and DQ
    governance, then the gold dimensional model.
 5. Run `07_kpi_layer/01_kpi_catalog_validation.ipynb` to compute and validate
@@ -235,8 +235,8 @@ underlying tables.
 
 ## Documentation
 
-* `OLIST_PROJECT_COMPLETE_DOCUMENTATION.md` — 17-chapter complete technical
-  documentation: dataset analysis, architecture, per-layer design, DQ results,
+* The complete technical documentation (17 chapters) at the repository root —
+  dataset analysis, architecture, per-layer design, DQ results,
   dimensional model, KPI catalog, metric views, execution history, challenges
   & decisions, and future improvements.
 * `06_documentation/` — architecture, data dictionary, and pipeline
